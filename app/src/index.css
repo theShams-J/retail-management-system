@@ -1,0 +1,74 @@
+/* --- Web View Styles --- */
+.invoice-print-wrapper {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+    /* Subtle shadow for web */
+}
+
+/* Hide the print-specific signature lines while on the website */
+.print-only {
+    display: none;
+}
+
+/* --- Print View Styles --- */
+@media print {
+
+    /* 1. Hide everything unnecessary */
+    .no-print,
+    .btn,
+    button,
+    .main-sidebar,
+    .main-header,
+    .customize-sidebar {
+        display: none !important;
+    }
+
+    /* 2. Strip away the "Form" look */
+    input,
+    select,
+    textarea {
+        border: none !important;
+        /* Removes the box outline */
+        background: transparent !important;
+        /* Removes gray/white backgrounds */
+        appearance: none !important;
+        /* Removes dropdown arrows */
+        -webkit-appearance: none !important;
+        color: black !important;
+        padding: 0 !important;
+        font-weight: 500;
+    }
+
+    /* 3. Clean up the page layout */
+    body {
+        background: white !important;
+        margin: 0;
+    }
+
+    .invoice-print-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-shadow: none !important;
+        /* Removes the web shadow */
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 4. Show the signature lines on paper */
+    .print-only {
+        display: block !important;
+    }
+
+    /* 5. Force the browser to print your Green Header Bar */
+    .bg-success,
+    [style*="background-color: #4c8c2b"] {
+        background-color: #4c8c2b !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    @page {
+        margin: 1.5cm;
+        /* Standard margins for office printers */
+    }
+}
